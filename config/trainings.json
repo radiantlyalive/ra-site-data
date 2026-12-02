@@ -1,0 +1,43 @@
+[
+  {
+    "product": "himalayan-kriya-yoga-level1-samten-nora",
+    "title": "Himalayan Kriya Yoga Level 1",
+    "with": "Samten & Nora",
+    "priceIDR": 16700000,
+    "image": "https://images.squarespace-cdn.com/content/v1/5e68798b81f578406bd7ac7b/6f64aa92-018e-45bb-b339-6dfe2e3e86dd/2027.01.Himalayan+Kriya+Yoga+Level+1+Training.Samten.Radiantly+Alive.Visual-04.jpg",
+    "runs": [
+      {
+        "start": "2027-01-29",
+        "end": "2027-02-05"
+      },
+      {
+        "start": "2027-03-23",
+        "end": "2027-03-30"
+      },
+      {
+        "start": "2027-09-29",
+        "end": "2027-10-06"
+      }
+    ],
+    "page": "/himalayan-kriya-yoga-level-1-teacher-training-samten-nora"
+  },
+  {
+    "title": "Yoga Beyond Strength & Flexibility 50H",
+    "with": "Simon Borg-Olivier",
+    "priceIDR": 21100000,
+    "image": "https://images.squarespace-cdn.com/content/v1/5e68798b81f578406bd7ac7b/fe117a8d-cfed-4c5f-aaac-61bdbfe230c9/2027.02.Yoga+Beyond+Strength+%26+Flexibility.Simon.Radiantly+Alive.Visual-04.jpg",
+    "start": "2027-02-19",
+    "end": "2027-02-25",
+    "page": "/50h-yoga-beyond-strength-flexibility-simon"
+  },
+  {
+    "product": "ashtanga-immersive-training-kino-tim-early-bird-price-man5j",
+    "title": "Bali Mysore Season & Three Week Immersion",
+    "with": "Kino MacGregor and Tim Feldmann",
+    "priceIDR": 6800000,
+    "image": "https://images.squarespace-cdn.com/content/v1/5e68798b81f578406bd7ac7b/d44f982a-e2d9-470e-8a7b-524c2f9011c9/2027.03.Bali+Mysore+Season.Kino.Radiantly+Alive+Ubud.visual-04.jpg",
+    "start": "2027-03-16",
+    "end": "2027-04-04",
+    "page": "/bali-mysore-season-three-week-immersion-kino-tim-2027"
+  }
+]

@@ -1,0 +1,374 @@
+<!-- ============================================================
+     RA · WHAT'S ON  ·  Squarespace code block  ·  v22 (data from the ra-site-data Worker)
+     Page: /home-2, section 4, the same code block that held v21.
+     Paste this whole file into ONE Code block (HTML mode, "Display source" OFF).
+
+     v22: the layout, CSS and card design are identical to v21. What changed is where the data
+     comes from. The page now fetches ONE url, the Worker's GET /whats-on, which returns the cards
+     already filtered, ordered and formatted (Momence workshops and events, plus the short
+     trainings from config/trainings.json in the ra-site-data repo). The Momence token is no
+     longer on the page, and the page never receives ticket counts, capacity or stream details.
+     To change which trainings show, edit config/trainings.json in the repo, not this block.
+
+     BEFORE PASTING: set CONFIG.endpoint below to the deployed Worker URL.
+
+     SLIDER. Desktop (1024px+): 3 large cards, arrows at the middle of the cards.
+     Tablet: 2 cards and a peek. Mobile: 1 card and a peek. Swipe on touch.
+     DOTS under the cards on every screen size, one per slider position.
+     LINKS under the slider: workshops & events page, short trainings overview.
+     ORDER (set by the Worker): short trainings, then paid workshops and events, then free
+     ones last. Each group runs by date.
+
+     BRAND: palette colours only, no tints, no font-family, no !important.
+     Workshop cards are Cream and short training cards are Deep Plum on any
+     section; dots, note and links follow the section (light or dark), read
+     from its real background colour.
+     ============================================================ -->
+<div id="ra-whats-on" class="ra-wo">
+  <div class="ra-wo__stage" aria-live="polite">
+    <button class="ra-wo__arrow ra-wo__arrow--prev" type="button" aria-label="Previous" data-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="ra-wo__track" tabindex="0" aria-label="Upcoming workshops, events and short trainings" data-state="loading">
+      <div class="ra-wo__card ra-wo__card--skeleton" aria-hidden="true"></div>
+      <div class="ra-wo__card ra-wo__card--skeleton" aria-hidden="true"></div>
+      <div class="ra-wo__card ra-wo__card--skeleton" aria-hidden="true"></div>
+      <div class="ra-wo__card ra-wo__card--skeleton" aria-hidden="true"></div>
+    </div>
+    <button class="ra-wo__arrow ra-wo__arrow--next" type="button" aria-label="Next" data-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="ra-wo__dots" aria-hidden="true"></div>
+  <p class="ra-wo__more">
+    <a class="ra-wo__link" href="/studio-workshops-events-ubud">See all workshops &amp; events &rarr;</a>
+    <a class="ra-wo__link" href="/short-trainings-overview">See all short trainings &rarr;</a>
+  </p>
+</div>
+
+<style>
+/* ---------- RA What's On v19 / scoped to #ra-whats-on ---------- */
+#ra-whats-on{
+  /* palette (radiantly-alive-color-themes) */
+  --cream:#FFFDEB; --editorial:#F5F0E8; --linen:#EDE5D5;
+  --plum:#5A162F; --deep:#3A0D1F; --crimson:#9B1823; --amber:#EB9000;
+  /* section-facing roles: light section */
+  --wo-dot:var(--plum); --wo-note:var(--deep); --wo-note-line:var(--linen);
+  --wo-link:var(--crimson); --wo-focus:var(--crimson);
+  --ra-gap:16px; --ra-ratio:16/9; --ra-ease:cubic-bezier(.2,.7,.2,1);
+  color:var(--deep); width:100%;
+}
+#ra-whats-on.ra-wo--dark{
+  --wo-dot:var(--linen); --wo-note:var(--linen); --wo-note-line:var(--plum);
+  --wo-link:var(--cream); --wo-focus:var(--cream);
+}
+#ra-whats-on *{box-sizing:border-box}
+
+/* ----- slider: mobile 1 card + peek / tablet 2 + peek / desktop 3 ----- */
+#ra-whats-on .ra-wo__stage{position:relative}
+#ra-whats-on .ra-wo__track{
+  display:grid;grid-auto-flow:column;gap:var(--ra-gap);
+  grid-auto-columns:calc((100% - var(--ra-gap)) / 1.12);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 0 10px;
+}
+#ra-whats-on .ra-wo__track::-webkit-scrollbar{display:none}
+#ra-whats-on .ra-wo__track:focus-visible{outline:2px solid var(--wo-focus);outline-offset:6px}
+#ra-whats-on .ra-wo__track[data-count="1"]{grid-auto-columns:100%}
+@media (min-width:640px){
+  #ra-whats-on{--ra-gap:20px}
+  #ra-whats-on .ra-wo__track{grid-auto-columns:calc((100% - 2 * var(--ra-gap)) / 2.15)}
+  #ra-whats-on .ra-wo__track[data-count="1"],
+  #ra-whats-on .ra-wo__track[data-count="2"]{grid-auto-columns:calc((100% - var(--ra-gap)) / 2)}
+}
+@media (min-width:1024px){
+  /* exactly 3 cards in view, no peek; the arrows move one card at a time */
+  #ra-whats-on{--ra-gap:24px}
+  #ra-whats-on .ra-wo__track,
+  #ra-whats-on .ra-wo__track[data-count]{grid-auto-columns:calc((100% - 2 * var(--ra-gap)) / 3)}
+}
+
+/* ----- arrows (desktop only) ----- */
+#ra-whats-on .ra-wo__arrow{
+  display:none;position:absolute;top:calc(50% - 2px);transform:translateY(-50%);z-index:3;
+  width:46px;height:46px;padding:0;align-items:center;justify-content:center;
+  /* Crimson fill, Cream chevron: stands out against the Cream cards and the section */
+  border:1px solid var(--crimson);border-radius:999px;background:var(--crimson);color:var(--cream);cursor:pointer;
+  transition:opacity .25s ease,transform .25s ease;
+}
+/* arrows straddle the outer card edges, clear of the labels inside the cards */
+#ra-whats-on .ra-wo__arrow--prev{left:-23px}
+#ra-whats-on .ra-wo__arrow--next{right:-23px}
+#ra-whats-on .ra-wo__arrow:hover{transform:translateY(-50%) scale(1.06)}
+#ra-whats-on .ra-wo__arrow:focus-visible{outline:2px solid var(--crimson);outline-offset:3px}
+#ra-whats-on .ra-wo__arrow[data-hidden="true"]{opacity:0;pointer-events:none}
+/* arrows sit at the vertical middle of the cards (the stage holds only the track) */
+@media (min-width:1024px){#ra-whats-on .ra-wo__arrow{display:flex}}
+#ra-whats-on .ra-wo__stage[data-arrows="off"] .ra-wo__arrow{display:none}
+
+/* ----- card: one structure for every card ----- */
+#ra-whats-on .ra-wo__card{
+  display:flex;flex-direction:column;scroll-snap-align:start;min-width:0;
+  background:var(--cream);border:1px solid var(--linen);border-radius:3px;overflow:hidden;
+  text-decoration:none;color:var(--deep);
+  transition:transform .3s var(--ra-ease),border-color .3s ease;
+}
+#ra-whats-on a.ra-wo__card:hover,
+#ra-whats-on a.ra-wo__card:focus-visible{transform:translateY(-4px);border-color:var(--plum)}
+#ra-whats-on a.ra-wo__card:focus-visible{outline:2px solid var(--wo-focus);outline-offset:3px}
+
+/* image: same ratio on every card */
+#ra-whats-on .ra-wo__media{position:relative;aspect-ratio:var(--ra-ratio);overflow:hidden;background:var(--linen);flex:none}
+#ra-whats-on .ra-wo__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ra-ease)}
+#ra-whats-on a.ra-wo__card:hover .ra-wo__media img{transform:scale(1.04)}
+#ra-whats-on .ra-wo__noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#ra-whats-on .ra-wo__noimg::before{content:"";width:12px;height:12px;background:var(--amber);transform:rotate(45deg)}
+/* labels sit in the card body, above the date: category left, status right */
+#ra-whats-on .ra-wo__tags{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+#ra-whats-on .ra-wo__chip{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid transparent;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;line-height:1;white-space:nowrap;
+}
+#ra-whats-on .ra-wo__chip--kind{background:var(--linen);color:var(--plum)}
+/* short training: the highlighted label, a Cream chip on the Deep Plum card */
+#ra-whats-on .ra-wo__chip--training{background:var(--cream);color:var(--deep);font-weight:600}
+#ra-whats-on .ra-wo__chip--status{background:transparent;border-color:var(--plum);color:var(--plum)}
+
+/* body: date, title (2 lines), meta (1 line), then CTA left and price right, pinned to the bottom */
+#ra-whats-on .ra-wo__body{display:flex;flex-direction:column;gap:10px;padding:24px 26px 26px;flex:1}
+#ra-whats-on .ra-wo__date{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);font-variant-numeric:tabular-nums}
+#ra-whats-on .ra-wo__title{
+  margin:0;font-weight:800;font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.2;letter-spacing:0;color:var(--deep);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+}
+#ra-whats-on .ra-wo__meta{margin:0;font-size:15px;line-height:1.6;color:var(--plum);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ra-whats-on .ra-wo__foot{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+#ra-whats-on .ra-wo__cta{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);white-space:nowrap}
+#ra-whats-on .ra-wo__price{margin-left:auto;font-size:15px;font-weight:600;color:var(--plum);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ----- short training card: Deep Plum (DARKEST 2 roles) ----- */
+#ra-whats-on .ra-wo__card--training{background:var(--deep);border-color:var(--plum);color:var(--cream)}
+#ra-whats-on a.ra-wo__card--training:hover,
+#ra-whats-on a.ra-wo__card--training:focus-visible{border-color:var(--cream)}
+#ra-whats-on .ra-wo__card--training .ra-wo__media{background:var(--plum)}
+#ra-whats-on .ra-wo__card--training .ra-wo__date{color:var(--amber)}   /* eyebrow on dark: Amber, 6.78:1 */
+#ra-whats-on .ra-wo__card--training .ra-wo__title{color:var(--cream)}
+#ra-whats-on .ra-wo__card--training .ra-wo__meta{color:var(--linen)}
+#ra-whats-on .ra-wo__card--training .ra-wo__cta{color:var(--cream)}
+#ra-whats-on .ra-wo__card--training .ra-wo__price{color:var(--cream)}
+#ra-whats-on .ra-wo__card--training .ra-wo__chip--status{border-color:var(--linen);color:var(--linen)}
+
+/* ----- dots under the cards, every screen size ----- */
+#ra-whats-on .ra-wo__dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+#ra-whats-on .ra-wo__dot{width:8px;height:8px;padding:0;border:1px solid var(--wo-dot);border-radius:999px;background:transparent;
+  cursor:pointer;transition:width .25s ease,background-color .25s ease}
+#ra-whats-on .ra-wo__dot[aria-current="true"]{width:24px;background:var(--wo-dot)}
+
+/* ----- "see all" links: underlined text, Crimson on light sections, Cream on dark ----- */
+#ra-whats-on .ra-wo__more{margin:32px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px}
+#ra-whats-on a.ra-wo__link{
+  color:var(--wo-link);font-size:16px;font-weight:600;line-height:1.5;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;
+}
+#ra-whats-on a.ra-wo__link:hover{text-decoration-thickness:2px}
+#ra-whats-on a.ra-wo__link:focus-visible{outline:2px solid var(--wo-focus);outline-offset:4px}
+
+/* ----- loading + empty ----- */
+#ra-whats-on .ra-wo__card--skeleton{min-height:440px;background:var(--linen);border-color:var(--linen);
+  animation:raWoPulse 1.6s ease-in-out infinite}
+@keyframes raWoPulse{50%{opacity:.55}}
+#ra-whats-on .ra-wo__empty{grid-column:1/-1;margin:0;padding:40px 24px;text-align:center;
+  border:1px solid var(--wo-note-line);border-radius:3px;font-size:15.5px;line-height:1.75;color:var(--wo-note)}
+#ra-whats-on .ra-wo__track[data-state="empty"]{grid-auto-flow:row;grid-template-columns:1fr;overflow:visible}
+
+@media (prefers-reduced-motion:reduce){
+  #ra-whats-on *{transition:none;animation:none}
+  #ra-whats-on a.ra-wo__card:hover,#ra-whats-on a.ra-wo__card:focus-visible{transform:none}
+  #ra-whats-on .ra-wo__track{scroll-behavior:auto}
+}
+</style>
+
+
+<script>
+(function () {
+  /* ======================= CONFIG ======================= */
+  var CONFIG = {
+    endpoint: "https://REPLACE-WITH-WORKER-URL/whats-on",   // the Worker, GET /whats-on
+    imageRatio: "16/9",            // same shape on every card, e.g. "16/9", "15/8", "16/10", "4/3"
+    showAllLinks: true,            // false = hide the two "See all" links under the slider
+    theme: "auto"                  // "auto" follows the section; or force "light" / "dark"
+  };
+  /* ====================================================== */
+
+  var root = document.getElementById("ra-whats-on");
+  if (!root) return;
+  var track = root.querySelector(".ra-wo__track");
+  var stage = root.querySelector(".ra-wo__stage");
+  var prev = root.querySelector(".ra-wo__arrow--prev");
+  var next = root.querySelector(".ra-wo__arrow--next");
+  var dots = root.querySelector(".ra-wo__dots");
+  root.style.setProperty("--ra-ratio", CONFIG.imageRatio);
+  if (!CONFIG.showAllLinks) { var more = root.querySelector(".ra-wo__more"); if (more) more.style.display = "none"; }
+
+  // ----- light or dark section? Reads the REAL background colour -----
+  function parseRGB(c) {
+    var m = String(c || "").match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(/[,\s\/]+/).filter(Boolean).map(parseFloat);
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 && !isNaN(p[3]) ? p[3] : 1 };
+  }
+  function lum(c) {
+    function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+  function sectionBg() {
+    var sec = root.closest("section, .page-section, [data-section-id]") || root.closest("[data-section-theme]");
+    var cands = [];
+    if (sec) {
+      var layers = sec.querySelectorAll(".section-background, .section-background-color, .section-border");
+      for (var i = 0; i < layers.length; i++) cands.push(layers[i]);
+      cands.push(sec);
+    }
+    var el = root;
+    while (el && el !== document.documentElement) { cands.push(el); el = el.parentElement; }
+    cands.push(document.body);
+    for (var k = 0; k < cands.length; k++) {
+      var c = parseRGB(getComputedStyle(cands[k]).backgroundColor);
+      if (c && c.a > 0.5) return c;
+    }
+    return null;
+  }
+  function isDark() {
+    if (CONFIG.theme === "light") return false;
+    if (CONFIG.theme === "dark") return true;
+    var bg = sectionBg();
+    return bg ? lum(bg) < 0.35 : false;
+  }
+  function applyTheme() { root.classList.toggle("ra-wo--dark", isDark()); }
+  applyTheme();
+  window.addEventListener("load", applyTheme);
+  setTimeout(applyTheme, 800);
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Links and images must be https (or a path on this site)
+  function safeUrl(u) { u = String(u || ""); return /^(https:\/\/|\/(?!\/))/i.test(u) ? u : ""; }
+
+  function card(c) {
+    var target = c.external ? ' target="_blank" rel="noopener"' : "";
+    return '<a class="ra-wo__card' + (c.training ? " ra-wo__card--training" : "") + '" href="' + esc(safeUrl(c.url)) + '"' + target + ">" +
+      '<div class="ra-wo__media">' +
+        (safeUrl(c.img) ? '<img src="' + esc(safeUrl(c.img)) + '" alt="" loading="lazy" decoding="async">' : '<span class="ra-wo__noimg" aria-hidden="true"></span>') +
+      "</div>" +
+      '<div class="ra-wo__body">' +
+        '<div class="ra-wo__tags">' +
+          '<span class="ra-wo__chip ' + (c.training ? "ra-wo__chip--training" : "ra-wo__chip--kind") + '">' + esc(c.kind) + "</span>" +
+          (c.status ? '<span class="ra-wo__chip ra-wo__chip--status">' + esc(c.status) + "</span>" : "") +
+        "</div>" +
+        '<p class="ra-wo__date">' + esc(c.date) + "</p>" +
+        '<h3 class="ra-wo__title">' + esc(c.title) + "</h3>" +
+        (c.meta ? '<p class="ra-wo__meta">' + esc(c.meta) + "</p>" : "") +
+        '<div class="ra-wo__foot">' +
+          '<span class="ra-wo__cta">' + esc(c.cta) + " &rarr;</span>" +
+          (c.price ? '<span class="ra-wo__price">' + esc(c.price) + "</span>" : "") +
+        "</div>" +
+      "</div></a>";
+  }
+
+  function draw(list) {
+    var cards = list;                 // the Worker has already filtered and ordered them
+    if (!cards.length) {
+      track.setAttribute("data-state", "empty");
+      track.removeAttribute("data-count");
+      stage.setAttribute("data-arrows", "off");
+      track.innerHTML = '<p class="ra-wo__empty">Next week’s workshops and events are on their way. See the full calendar below.</p>';
+      dots.innerHTML = "";
+      return;
+    }
+    track.removeAttribute("data-state");
+    track.setAttribute("data-count", Math.min(cards.length, 4));
+    stage.removeAttribute("data-arrows");
+    track.scrollLeft = 0;
+    track.innerHTML = cards.map(card).join("");
+    buildDots(cards.length);
+  }
+
+  // ----- swipe dots: follow the scroll, tap to jump -----
+  // One dot per slider position: with 6 cards and 3 in view that is 4 dots (1-3, 2-4, 3-5, 4-6).
+  var cardCount = 0;
+  function buildDots(n) {
+    if (typeof n === "number") cardCount = n;
+    dots.innerHTML = "";
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    var perView = Math.max(1, Math.floor((track.clientWidth + gap + 2) / step()));
+    var positions = Math.max(1, cardCount - perView + 1);
+    if (positions < 2) { update(); return; }
+    for (var i = 0; i < positions; i++) {
+      var b = document.createElement("button");
+      b.className = "ra-wo__dot"; b.type = "button"; b.tabIndex = -1;
+      b.setAttribute("aria-label", "Go to position " + (i + 1));
+      (function (idx) { b.addEventListener("click", function () { goTo(idx); }); })(i);
+      dots.appendChild(b);
+    }
+    update();
+  }
+  function step() {
+    var c = track.querySelector(".ra-wo__card");
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return c ? c.getBoundingClientRect().width + gap : 1;
+  }
+  function goTo(i) { track.scrollTo({ left: i * step(), behavior: "smooth" }); }
+  function update() {
+    var max = track.scrollWidth - track.clientWidth;
+    var all = dots.children;
+    if (all.length) {
+      var i = track.scrollLeft >= max - 2 ? all.length - 1 : Math.round(track.scrollLeft / step());
+      for (var k = 0; k < all.length; k++) all[k].setAttribute("aria-current", k === i ? "true" : "false");
+    }
+    prev.setAttribute("data-hidden", track.scrollLeft <= 2 ? "true" : "false");
+    next.setAttribute("data-hidden", max <= 2 || track.scrollLeft >= max - 2 ? "true" : "false");
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (cardCount) buildDots(); else update(); }, 150);
+  });
+  var ticking = false;
+  track.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { update(); ticking = false; });
+  }, { passive: true });
+
+  function showError() {
+    track.setAttribute("data-state", "empty");
+    track.removeAttribute("data-count");
+    stage.setAttribute("data-arrows", "off");
+    track.innerHTML = '<p class="ra-wo__empty">Our events calendar is taking a moment to load. See everything on the full calendar below.</p>';
+    dots.innerHTML = "";
+  }
+  function render(data) { draw((data && data.cards) || []); }
+
+  // 10-minute cache so repeat page views are instant
+  var CACHE_KEY = "raWhatsOn:v22";
+  try {
+    var c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if (c && Date.now() - c.t < 600000 && c.d && Array.isArray(c.d.cards)) { render(c.d); return; }
+  } catch (err) {}
+
+  fetch(CONFIG.endpoint)
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.cards)) throw new Error("bad payload");
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: data })); } catch (err) {}
+      render(data);
+    })
+    .catch(showError);
+})();
+</script>

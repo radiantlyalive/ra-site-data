@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1, "title": "Sound Healing | Gong Yoga Nidra", "description": "private description text",
+    "type": "Workshop", "link": "https://momence.com/s/1", "dateTime": "2026-12-07T10:00:00.000Z",
+    "image1": "https://images.momence.com/h/5617/a.jpeg", "image2": null, "duration": 90, "fixedPrice": 350000,
+    "online": true, "location": "Radiantly Alive Ubud", "streamLink": "https://zoom.example/SECRET-LINK", "streamPassword": "SECRET-PASSWORD",
+    "isCancelled": false, "isDeleted": false, "allowWaitlist": false, "capacity": 20, "spotsRemaining": 3, "ticketsSold": 17,
+    "tags": [], "hostId": 5617, "published": true, "teacherId": 9, "originalTeacher": "Ana", "teacher": "Ana", "additionalTeachers": []
+  }
+]

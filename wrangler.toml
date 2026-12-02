@@ -1,0 +1,19 @@
+name = "ra-site-data"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Pick ONE of these once the Worker URL is decided (see docs/handover.md, decision 2).
+# A) workers.dev: no extra setup, but the Cache API is not available there, so edge caching
+#    and the shared last-good copy do not work (the in-memory fallback still does).
+workers_dev = true
+# B) custom domain (needs radiantlyalive.com DNS on Cloudflare). Recommended:
+# workers_dev = false
+# routes = [{ pattern = "data.radiantlyalive.com", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGIN = "https://www.radiantlyalive.com"
+STORE_URL = "https://www.radiantlyalive.com/short-trainings-shop?format=json"
+
+# Secrets, set with `npx wrangler secret put <NAME>` (never in this file):
+#   MOMENCE_PLUGIN_TOKEN
+#   MOMENCE_HOST_ID

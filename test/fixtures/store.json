@@ -1,0 +1,447 @@
+{
+ "items": [
+  {
+   "urlId": "yoga-beyond-strength-flexibility-simon",
+   "title": "Yoga Beyond Strength & Flexibility with Simon",
+   "assetUrl": "https://images.squarespace-cdn.com/content/v1/5e68798b81f578406bd7ac7b/218ca931-36d2-4a29-8a82-72d2e7fb73ed/2027.02.Yoga+Beyond+Strength+%26+Flexibility.Simon.Radiantly+Alive.Visual-03.jpg",
+   "structuredContent": {
+    "variants": [
+     {
+      "attributes": {
+       "Prices": "Early Bird Price"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Early Bird Price"
+       }
+      ],
+      "id": "46751c63-6c7e-4b40-8ed7-b059bbee34ce",
+      "sku": "SQ1366315",
+      "price": 108500,
+      "salePrice": 32500,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "1085.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "325.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Regular Price"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Regular Price"
+       }
+      ],
+      "id": "b1eac15d-c709-42d5-b2dc-e6e75f2d20b8",
+      "sku": "SQ4707263",
+      "price": 130000,
+      "salePrice": 82500,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "1300.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "825.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "urlId": "himalayan-kriya-yoga-level1-samten-nora",
+   "title": "Himalayan Kriya Yoga Level 1  with Samten & Nora | Early Bird Price",
+   "assetUrl": "https://images.squarespace-cdn.com/content/v1/5e68798b81f578406bd7ac7b/2334ed01-660b-4b00-8f1e-ea49c8b45358/2027.01.Himalayan+Kriya+Yoga+Level+1+Training.Samten.Radiantly+Alive.Visual-03.jpg",
+   "structuredContent": {
+    "variants": [
+     {
+      "attributes": {
+       "Dates": "January 29 - February 5"
+      },
+      "optionValues": [
+       {
+        "optionName": "Dates",
+        "value": "January 29 - February 5"
+       }
+      ],
+      "id": "4f2db61b-d331-4775-aeea-d540298aa93f",
+      "sku": "SQ7687233",
+      "price": 92500,
+      "salePrice": 32500,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "925.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "325.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Dates": "March 23 - 30"
+      },
+      "optionValues": [
+       {
+        "optionName": "Dates",
+        "value": "March 23 - 30"
+       }
+      ],
+      "id": "37a976a7-46dc-44ae-bc62-d7086ed7d612",
+      "sku": "SQ8711783",
+      "price": 92500,
+      "salePrice": 82500,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "925.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "825.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Dates": "September 29 - October 6"
+      },
+      "optionValues": [
+       {
+        "optionName": "Dates",
+        "value": "September 29 - October 6"
+       }
+      ],
+      "id": "f83a7c4c-9234-459a-98f5-a7e776b75046",
+      "sku": "SQ3607200",
+      "price": 92500,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "925.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "urlId": "ashtanga-immersive-training-kino-tim-early-bird-price-man5j",
+   "title": "Bali Mysore Season & Three Week Immersion with Kino & Tim - Regular Price",
+   "assetUrl": "https://images.squarespace-cdn.com/content/v1/5e68798b81f578406bd7ac7b/3755ff61-68a1-4246-a13d-092d5fdc6e88/2026.05.Ashtanga+Yoga+Immersive.Kino.Radiantly+Alive+Ubud.Visual-07.jpg",
+   "structuredContent": {
+    "variants": [
+     {
+      "attributes": {
+       "Prices": "Full 3-Week Immersion"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Full 3-Week Immersion"
+       }
+      ],
+      "id": "fc330a39-f019-4452-8279-333ca900dd96",
+      "sku": "SQ6458031",
+      "price": 246000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "2460.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Week 1 Training"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Week 1 Training"
+       }
+      ],
+      "id": "a33767de-00fc-405d-9cf6-70d52a3d522e",
+      "sku": "SQ5135061",
+      "price": 98000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "980.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Week 2 Training"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Week 2 Training"
+       }
+      ],
+      "id": "af768c28-a07c-48ec-ac15-14e5b89db60a",
+      "sku": "SQ5235321",
+      "price": 120000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "1200.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Week 3 Training"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Week 3 Training"
+       }
+      ],
+      "id": "a0ef2331-4af1-46c9-b1c5-254ceb3e28b7",
+      "sku": "SQ5844007",
+      "price": 68000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "680.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Mysore Only 3 Weeks"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Mysore Only 3 Weeks"
+       }
+      ],
+      "id": "25ba5f7c-2057-4fd9-b0f7-81e45433af2a",
+      "sku": "SQ2347057",
+      "price": 96000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "960.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Mysore Only 2 Weeks (1 + 2 Bundle)"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Mysore Only 2 Weeks (1 + 2 Bundle)"
+       }
+      ],
+      "id": "6434374e-77a6-4caa-935b-fdb8fd7427b7",
+      "sku": "SQ7256218",
+      "price": 66000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "660.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Mysore Only Week 1"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Mysore Only Week 1"
+       }
+      ],
+      "id": "d5722940-257a-4ada-8037-d85d4efd9f9e",
+      "sku": "SQ2336736",
+      "price": 38000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "380.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     },
+     {
+      "attributes": {
+       "Prices": "Mysore Only Week 2"
+      },
+      "optionValues": [
+       {
+        "optionName": "Prices",
+        "value": "Mysore Only Week 2"
+       }
+      ],
+      "id": "d4acd474-bdda-4ac9-ae01-7a06578f4af2",
+      "sku": "SQ1658685",
+      "price": 38000,
+      "salePrice": 0,
+      "priceMoney": {
+       "currency": "USD",
+       "value": "380.00"
+      },
+      "salePriceMoney": {
+       "currency": "USD",
+       "value": "0.00"
+      },
+      "onSale": false,
+      "unlimited": true,
+      "qtyInStock": 0,
+      "width": 0.0,
+      "height": 0.0,
+      "weight": 0.0,
+      "imageIds": [],
+      "images": [],
+      "len": 0.0
+     }
+    ]
+   }
+  }
+ ]
+}
