@@ -10,7 +10,7 @@
      longer on the page, and the page never receives ticket counts, capacity or stream details.
      To change which trainings show, edit config/trainings.json in the repo, not this block.
 
-     BEFORE PASTING: set CONFIG.endpoint below to the deployed Worker URL.
+     ENDPOINT: CONFIG.endpoint below points at the deployed Worker (workers.dev).
 
      SLIDER. Desktop (1024px+): 3 large cards, arrows at the middle of the cards.
      Tablet: 2 cards and a peek. Mobile: 1 card and a peek. Swipe on touch.
@@ -194,7 +194,7 @@
 (function () {
   /* ======================= CONFIG ======================= */
   var CONFIG = {
-    endpoint: "https://REPLACE-WITH-WORKER-URL/whats-on",   // the Worker, GET /whats-on
+    endpoint: "https://ra-site-data.muddy-recipe-77c7.workers.dev/whats-on",   // the Worker, GET /whats-on
     imageRatio: "16/9",            // same shape on every card, e.g. "16/9", "15/8", "16/10", "4/3"
     showAllLinks: true,            // false = hide the two "See all" links under the slider
     theme: "auto"                  // "auto" follows the section; or force "light" / "dark"
