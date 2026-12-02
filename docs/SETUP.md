@@ -1,5 +1,7 @@
 # Setup and go-live plan
 
+> **Status, 2 Dec 2026: steps 1 to 6 are done and the block (step 8) is live.** The Worker is deployed in the Marketing Cloudflare account at `https://ra-site-data.muddy-recipe-77c7.workers.dev`, the GitHub secrets and Worker secrets are set, and the homepage serves v22. Still open: step 9 (rotate the Momence token) and step 4 option B (custom domain). The rest of this file is kept as the record of how it was done.
+
 Owner of each step is in brackets. Steps 1 to 6 get the Worker live. Steps 7 to 9 change the homepage and need explicit yeses.
 
 ## Order matters
@@ -46,7 +48,8 @@ npx wrangler secret put MOMENCE_HOST_ID
 npx wrangler secret put MOMENCE_PLUGIN_TOKEN
 ```
 
-4. Host ID is `5617`. The plugin token is the one in Momence (Settings, Plugins), or in the current homepage What's on block (`token:`). Paste it at the prompt only. Never put it in chat, a file, a commit or Squarespace.
+4. Browser route (no terminal): Cloudflare dashboard, Workers & Pages, ra-site-data, Settings, Variables and Secrets, Add, type Secret.
+5. Host ID is `5617`. The plugin token is the one in Momence (Settings, Plugins), or in the current homepage What's on block (`token:`). Paste it at the prompt only. Never put it in chat, a file, a commit or Squarespace.
 
 ## 6. Test the Worker [Haidar, then tell me the URL]
 
@@ -54,7 +57,7 @@ npx wrangler secret put MOMENCE_PLUGIN_TOKEN
 curl -s -H "Origin: https://www.radiantlyalive.com" https://YOUR-WORKER-URL/whats-on | head -c 1500
 ```
 
-Expect JSON with `cards`, 3 short trainings first. Then check the privacy rule:
+Expect JSON with `cards`, 3 short trainings first (done, 8 cards on 2 Dec 2026). Then check the privacy rule:
 
 ```bash
 curl -s https://YOUR-WORKER-URL/whats-on | grep -E "ticketsSold|capacity|streamLink|streamPassword|token" || echo "clean"
@@ -64,7 +67,7 @@ Expect `clean`. If it shows 502, the secrets are missing or wrong. Re-run the tw
 
 ## 7. Build the review block [Claude, on your word]
 
-Send me the Worker URL. I set `CONFIG.endpoint`, run `npm run check:block -- --ready`, and hand you the final `blocks/whats-on.html` for review. Nothing touches Squarespace.
+Done: `CONFIG.endpoint` is set to the Worker URL and `npm run check:block -- --ready` passes.
 
 ## 8. Homepage swap [Haidar, needs two separate yeses from Rafa or you]
 
@@ -72,7 +75,7 @@ Send me the Worker URL. I set `CONFIG.endpoint`, run `npm run check:block -- --r
 2. Squarespace: homepage, section 4, open the code block, paste the new file, Save. Ask Rafa for the yes to **save**.
 3. Check the page on phone and desktop with `www.` in the URL.
 4. Only then publish, with a separate explicit yes to **publish**.
-5. Rollback: paste the v21 block back.
+5. Rollback: paste the v21 block back (kept privately, it is not in this repo because it contains the Momence token).
 
 ## 9. After it works [Haidar]
 
