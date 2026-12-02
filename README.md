@@ -2,7 +2,7 @@
 
 Cloudflare Worker that serves data for the radiantlyalive.com homepage. Today: `GET /whats-on`, the cards for the homepage "What's on" slider.
 
-Background and decisions: [docs/handover.md](docs/handover.md).
+Background and decisions: [docs/handover.md](docs/handover.md). Go-live steps: [docs/SETUP.md](docs/SETUP.md).
 
 ## What it does
 

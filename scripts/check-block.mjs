@@ -1,7 +1,7 @@
 // Guards blocks/whats-on.html against brand-law and secret slips before it is pasted into Squarespace.
 import { readFileSync } from "node:fs";
 
-const file = process.argv[2] || "blocks/whats-on.html";
+const file = process.argv.slice(2).find((a) => !a.startsWith("--")) || "blocks/whats-on.html";
 const html = readFileSync(file, "utf8");
 const problems = [];
 
